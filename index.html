@@ -23,13 +23,14 @@ tailwind.config={theme:{extend:{colors:{gold:{DEFAULT:'#D4AF37',light:'#E8CC6E',
 .faq-answer{max-height:0;overflow:hidden;padding:0;transition:max-height .4s cubic-bezier(.25,.46,.45,.94),padding .3s}.faq-item.active .faq-answer{max-height:200px;padding-top:.75rem;padding-bottom:1rem}.faq-item.active .faq-chevron{transform:rotate(180deg)}.faq-chevron{transition:transform .3s}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.25,.46,.45,.94),transform .7s cubic-bezier(.25,.46,.45,.94)}.reveal.visible{opacity:1;transform:translateY(0)}
 .section-title::after{content:'';display:block;width:60px;height:2px;background:#D4AF37;margin-top:1rem}.section-title.center::after{margin-left:auto;margin-right:auto}
-.mobile-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.5);opacity:0;pointer-events:none;transition:opacity .35s ease}.mobile-overlay.open{opacity:1;pointer-events:auto}
-.mobile-menu{position:fixed;top:0;right:0;width:100%;height:100%;z-index:210;transform:translateX(100%);transition:transform .35s cubic-bezier(.25,.46,.45,.94);background:rgba(14,14,14,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem}.mobile-menu.open{transform:translateX(0)}
+.mobile-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.72);opacity:0;pointer-events:none;transition:opacity .35s ease}.mobile-overlay.open{opacity:1;pointer-events:auto}
+.mobile-menu{position:fixed;top:0;right:0;width:280px;height:100%;z-index:210;transform:translateX(100%);transition:transform .35s cubic-bezier(.25,.46,.45,.94);background:#0e0e0e;border-left:1px solid rgba(255,255,255,.06)}.mobile-menu.open{transform:translateX(0)}
 #pageContent{transition:filter .35s ease}#pageContent.blurred{filter:blur(5px) brightness(.7)}
 @keyframes addFlash{0%{box-shadow:0 0 0 0 rgba(212,175,55,.5)}70%{box-shadow:0 0 0 10px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}.add-flash{animation:addFlash .6s ease-out}
 @keyframes badgePop{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}.badge-pop{animation:badgePop .3s ease-out}
 .cart-item-enter{animation:slideIn .3s ease-out}@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 .brand-name{font-family:'Cinzel',serif;letter-spacing:.05em}
+.service-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:2.5rem;transition:max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.3s;margin-bottom:1rem}.service-card:hover .service-desc{display:block;-webkit-line-clamp:none;max-height:12rem;color:#e5e7eb}
 .filter-btn{display:inline-flex;align-items:center;padding:.5rem 1.25rem;border:1px solid rgba(255,255,255,.12);font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#9ca3af;background:transparent;cursor:pointer;white-space:nowrap;transition:color .25s,border-color .25s,background .25s;flex-shrink:0}
 .filter-btn:hover{color:#fff;border-color:rgba(255,255,255,.3)}
 .filter-btn.active{color:#111;background:#D4AF37;border-color:#D4AF37}
@@ -73,11 +74,11 @@ tailwind.config={theme:{extend:{colors:{gold:{DEFAULT:'#D4AF37',light:'#E8CC6E',
 
 <!-- MOBILE MENU (outside navbar container to prevent containing-block height collapse bugs) -->
 <div id="mobileOverlay" class="mobile-overlay"></div>
-<div id="mobileMenu" class="mobile-menu md:hidden">
-<a href="#services" class="mobile-link w-full max-w-[280px] text-center py-4 text-base font-bold tracking-widest text-gray-300 hover:text-gold border-b border-white/5 uppercase transition-all duration-300">Services</a>
-<a href="#guarantee" class="mobile-link w-full max-w-[280px] text-center py-4 text-base font-bold tracking-widest text-gray-300 hover:text-gold border-b border-white/5 uppercase transition-all duration-300">Guarantee</a>
-<a href="#team" class="mobile-link w-full max-w-[280px] text-center py-4 text-base font-bold tracking-widest text-gray-300 hover:text-gold border-b border-white/5 uppercase transition-all duration-300">Team</a>
-<a href="#faq" class="mobile-link w-full max-w-[280px] text-center py-4 text-base font-bold tracking-widest text-gray-300 hover:text-gold border-b border-white/5 uppercase transition-all duration-300">FAQ</a>
+<div id="mobileMenu" class="mobile-menu flex flex-col pt-20 px-6 md:hidden">
+<a href="#services" class="mobile-link py-4 text-base font-semibold text-gray-300 hover:text-gold border-b border-white/5 uppercase transition-colors">Services</a>
+<a href="#guarantee" class="mobile-link py-4 text-base font-semibold text-gray-300 hover:text-gold border-b border-white/5 uppercase transition-colors">Guarantee</a>
+<a href="#team" class="mobile-link py-4 text-base font-semibold text-gray-300 hover:text-gold border-b border-white/5 uppercase transition-colors">Team</a>
+<a href="#faq" class="mobile-link py-4 text-base font-semibold text-gray-300 hover:text-gold border-b border-white/5 uppercase transition-colors">FAQ</a>
 </div>
 
 <!-- CART SIDEBAR -->
@@ -446,7 +447,7 @@ function buildCard(s){
   const btn=s.tba && s.id !== 'custom-title'
     ? `<button class="btn-book block text-center w-full py-2.5 sm:py-3 border border-white/20 text-white text-[10px] sm:text-xs font-bold tracking-widest uppercase cursor-default mt-auto" disabled>TBA</button>`
     : `<button data-id="${s.id}" class="add-to-cart-btn btn-book block text-center w-full py-2.5 sm:py-3 border border-white/20 text-white text-[10px] sm:text-xs font-bold tracking-widest uppercase cursor-pointer mt-auto">Add to Cart</button>`;
-  return `<div class="service-card group bg-charcoal-light border border-white/5 hover:border-gold/20 transition-all duration-500 reveal visible flex flex-col" id="card-${s.id}"><div class="aspect-[4/3] overflow-hidden"><img src="${s.image}" alt="${s.name}" class="card-image w-full h-full object-cover" loading="lazy"></div><div class="p-4 sm:p-5 md:p-6 flex flex-col flex-1"><span class="text-[9px] sm:text-[10px] font-semibold tracking-[.2em] text-gold/60 uppercase">${s.label||s.category}</span><h3 class="text-sm sm:text-base md:text-lg font-bold text-white mt-1 mb-1.5 tracking-tight leading-snug">${s.name}</h3><p class="text-[11px] sm:text-xs text-gray-500 mb-4 leading-relaxed line-clamp-2 flex-1">${s.desc}</p>${priceBlock}${btn}</div></div>`;
+  return `<div class="service-card group bg-charcoal-light border border-white/5 hover:border-gold/20 transition-all duration-500 reveal visible flex flex-col" id="card-${s.id}"><div class="aspect-[4/3] overflow-hidden"><img src="${s.image}" alt="${s.name}" class="card-image w-full h-full object-cover" loading="lazy"></div><div class="p-4 sm:p-5 md:p-6 flex flex-col flex-1"><span class="text-[9px] sm:text-[10px] font-semibold tracking-[.2em] text-gold/60 uppercase">${s.label||s.category}</span><h3 class="text-sm sm:text-base md:text-lg font-bold text-white mt-1 mb-1.5 tracking-tight leading-snug">${s.name}</h3><p class="service-desc text-[11px] sm:text-xs text-gray-500 leading-relaxed flex-1">${s.desc}</p>${priceBlock}${btn}</div></div>`;
 }
 function renderServices(filter='all'){
   const list=filter==='all'?services:services.filter(s=>s.category===filter);
